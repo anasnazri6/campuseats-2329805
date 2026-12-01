@@ -91,3 +91,31 @@ I received the error `item.specialEndsAt.toMillis is not a function` in the brow
 **Bug 2: VendorCard onSelect Error**
 
 I received the error `onSelect is not a function` when clicking a vendor card. This happened because `HomePage.jsx` only passed the `vendor` prop, but `VendorCard.jsx` was trying to call `onSelect(vendor.id)`. I fixed it by removing the unnecessary `onSelect` callback and nested button. I used the React Router `Link` component directly to navigate to the selected vendor page.
+
+
+# Week 7 Reflection
+
+### 1. Explain one Firestore security rule line by line.
+
+One of the security rules I implemented is the menu rule:
+
+```javascript
+match /menu/{itemId} {
+  allow read: if true;
+
+  allow write: if isAdmin()
+    || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+}
+```
+
+The `match /menu/{itemId}` identifies each menu item under a vendor. The `allow read: if true` allows anyone to view the menu items. The `allow write` condition allows an admin or the owner of the vendor to create, update or delete menu items. The `isAdmin()` function checks whether the signed-in user has the admin role. The `signedIn()` function checks whether the user is authenticated, while `vendorOwner(vendorId)` checks the owner of the vendor. This prevents students and other unauthorized users from changing menu information, including the price and Daily Special end time.
+
+### 2. Who can read and write users, vendors, menu and orders?
+
+For the `users` collection, users can read their own profile, while admins can read all user profiles. A user can create their own profile with the student role, and update it without changing their role. Only admins can delete user profiles or make administrative changes. For the `vendors` collection, approved vendors can be read by everyone, while admins and the vendor owner can also read their own vendor document. A user can apply to become a vendor, but the application must have their own UID as the owner and `approved` set to false. Only admins can delete vendor documents. For the `menu` collection, everyone can read menu items, but only admins and the vendor owner can write them. For the `orders` collection, students can read their own orders, vendor owners can read orders belonging to them, and admins can read all orders. Students can create their own orders and update only the pickup time while the order is still Received. Vendor owners can update only the order status, while students can delete only their own orders that are still Received.
+
+### 3. Why is hiding vendor buttons in React not enough to protect a menu price?
+
+Hiding vendor buttons in React is not enough because the frontend only controls what users see on the screen. A student could still try to change a menu price by using the browser console or sending a direct request to Firestore. React does not provide database security because users can interact with the backend without using the application's buttons. Firestore Security Rules provide the actual protection by checking every database request. In my project, the menu write rule allows only admins and the owner of the vendor to change menu items. Therefore, when a student tries to update a menu price, Firestore rejects the request with a permission-denied error.
+
+

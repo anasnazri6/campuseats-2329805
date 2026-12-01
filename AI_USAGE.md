@@ -113,3 +113,20 @@ I kept the suggestions that worked with my existing CampusEats project structure
 
 ### One Thing AI Got Wrong
 Initially, ChatGPT suggested using `item.specialEndsAt.toMillis()` directly in the countdown component. However, my application showed the error `item.specialEndsAt.toMillis is not a function` because the value received was not a Firestore Timestamp object. I shared the browser console error and updated the code to handle different date formats instead of relying only on `toMillis()`.
+
+
+## Week 7
+
+### Tools used
+- ChatGPT for understanding Firestore Security Rules, debugging and reviewing the implementation.
+- Firebase Console for Authentication, Firestore Database and Rules Playground.
+- Visual Studio Code for editing React components, JavaScript files and Firestore rules.
+
+### What I asked AI
+I asked ChatGPT to help implement vendor roles, vendor dashboards, live order updates, Firestore security rules and my personal feature, Daily Special with Countdown. I also asked for help testing whether students could access or modify protected data.
+
+### What I kept or changed
+I used the explanations and code suggestions to implement the vendor dashboard, menu management and Daily Special feature. I checked and adapted the code to fit my existing CampusEats project. I also used the suggested Firestore rules and tested the permissions using the Rules Playground.
+
+### One thing AI got wrong
+Some suggested code needed adjustments to match my existing project structure and data format. For example, my Daily Special countdown initially produced an error because `specialEndsAt` was not always received as a Firestore Timestamp. I had to adjust the countdown logic to support different date formats.

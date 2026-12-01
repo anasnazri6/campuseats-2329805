@@ -8,10 +8,18 @@ import {
   serverTimestamp,
   writeBatch,
   updateDoc,
-  deleteDoc, // TODO 5: add deleteDoc for cancelling orders
+  deleteDoc,
 } from 'firebase/firestore'
 
 import { db } from '../firebase.js'
+
+// Order statuses for vendor workflow
+export const STATUSES = [
+  'Received',
+  'Preparing',
+  'Ready',
+  'Collected'
+]
 
 // One order per vendor in the cart, all in a single batch.
 export async function placeOrders(user, cart, details) {
@@ -34,16 +42,22 @@ export async function placeOrders(user, cart, details) {
       pickupTime: details.pickupTime,
       vendorId,
       vendorName: lines[0].item.vendorName,
+
+      // B3: identify the vendor who owns this order
+      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
+
       items: lines.map(({ item, qty }) => ({
         itemId: item.id,
         name: item.name,
         price: item.price,
         qty,
       })),
+
       total: lines.reduce(
         (sum, { item, qty }) => sum + item.price * qty,
         0,
       ),
+
       status: 'Received',
       createdAt: serverTimestamp(),
     })
@@ -53,8 +67,6 @@ export async function placeOrders(user, cart, details) {
 }
 
 export function subscribeToMyOrders(uid, onData, onError) {
-  // TODO 3: const q = query(collection(db, 'orders'), where(...)) only this student's orders
-  // Hint: the field is 'studentUid' and it must equal uid.
   const q = query(
     collection(db, 'orders'),
     where('studentUid', '==', uid),
@@ -68,7 +80,6 @@ export function subscribeToMyOrders(uid, onData, onError) {
         ...d.data(),
       }))
 
-      // newest first; sorted here because where() + orderBy() on another field needs an index
       orders.sort(
         (a, b) =>
           (b.createdAt?.toMillis?.() ?? Date.now()) -
@@ -81,7 +92,32 @@ export function subscribeToMyOrders(uid, onData, onError) {
   )
 }
 
-// Update: change ONE field. The other fields of the order stay as they are.
+// B3: subscribe to orders belonging to a vendor
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+  const q = query(
+    collection(db, 'orders'),
+    where('vendorOwnerUid', '==', ownerUid),
+  )
+
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      const orders = snapshot.docs.map((d) => ({
+        id: d.id,
+        ...d.data(),
+      }))
+
+      onData(orders)
+    },
+    onError,
+  )
+}
+
+// B3: update vendor order status
+export const updateOrderStatus = (orderId, status) =>
+  updateDoc(doc(db, 'orders', orderId), { status })
+
+// Update student pickup time
 export function changePickupTime(orderId, pickupTime) {
   return updateDoc(
     doc(db, 'orders', orderId),
@@ -89,9 +125,7 @@ export function changePickupTime(orderId, pickupTime) {
   )
 }
 
-// Delete: remove the whole document.
+// Cancel student order
 export function cancelOrder(orderId) {
-  // TODO 5: return deleteDoc(...) for the document orders/{orderId}
-  // Hint: the same doc(db, 'orders', orderId) as changePickupTime
   return deleteDoc(doc(db, 'orders', orderId))
 }
