@@ -2,30 +2,49 @@
 import { useEffect, useState } from 'react'
 
 // Reusable hook for Firestore subscriptions
-export function useSubscription(subscribe, deps, initial = null) {
-  const [data, setData] = useState(initial)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+export function useSubscription(subscribe, dependency, initial = null) {
+  const [result, setResult] = useState({
+    dependency,
+    data: initial,
+    loading: true,
+    error: null,
+  })
 
   useEffect(() => {
-    if (deps.some((d) => d == null)) return
+    // Wait until the required dependency is available.
+    // null means this subscription does not need arguments.
+    if (dependency === undefined) return
 
-    setLoading(true)
+    const args = dependency === null ? [] : [dependency]
 
     const unsubscribe = subscribe(
-      ...deps,
+      ...args,
       (value) => {
-        setData(value)
-        setLoading(false)
+        setResult({
+          dependency,
+          data: value,
+          loading: false,
+          error: null,
+        })
       },
       (err) => {
-        setError(err.message)
-        setLoading(false)
+        setResult({
+          dependency,
+          data: initial,
+          loading: false,
+          error: err.message,
+        })
       }
     )
 
     return unsubscribe
-  }, deps)
+  }, [subscribe, dependency, initial])
 
-  return { data, loading, error }
+  const isCurrent = Object.is(result.dependency, dependency)
+
+  return {
+    data: isCurrent ? result.data : initial,
+    loading: !isCurrent || result.loading,
+    error: isCurrent ? result.error : null,
+  }
 }

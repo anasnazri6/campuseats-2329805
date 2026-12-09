@@ -1,29 +1,20 @@
 
-import { useMemo } from 'react'
+import { useCallback, useMemo } from 'react'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import { CartContext } from './cart-context'
 
 export function CartProvider({ children }) {
   const [cart, setCart] = useLocalStorage('campuseats-cart', [])
 
-  const count = cart.reduce(
-    (total, line) => total + line.qty,
-    0
-  )
-
-  const total = cart.reduce(
-    (total, line) => total + line.item.price * line.qty,
-    0
-  )
-
-  function addToCart(item) {
-    setCart(prevCart => {
+  // Keep function references stable
+  const addToCart = useCallback((item) => {
+    setCart((prevCart) => {
       const existing = prevCart.find(
-        line => line.item.id === item.id
+        (line) => line.item.id === item.id
       )
 
       if (existing) {
-        return prevCart.map(line =>
+        return prevCart.map((line) =>
           line.item.id === item.id
             ? { ...line, qty: line.qty + 1 }
             : line
@@ -32,40 +23,53 @@ export function CartProvider({ children }) {
 
       return [...prevCart, { item, qty: 1 }]
     })
-  }
+  }, [setCart])
 
-  function changeQty(itemId, delta) {
-    setCart(prevCart =>
+  const changeQty = useCallback((itemId, delta) => {
+    setCart((prevCart) =>
       prevCart
-        .map(line =>
+        .map((line) =>
           line.item.id === itemId
             ? { ...line, qty: line.qty + delta }
             : line
         )
-        .filter(line => line.qty > 0)
+        .filter((line) => line.qty > 0)
     )
-  }
+  }, [setCart])
 
-  function removeFromCart(itemId) {
-    setCart(prevCart =>
-      prevCart.filter(line => line.item.id !== itemId)
+  const removeFromCart = useCallback((itemId) => {
+    setCart((prevCart) =>
+      prevCart.filter((line) => line.item.id !== itemId)
     )
-  }
+  }, [setCart])
 
-  // TODO: Clear cart after successful Firestore order placement
-  function clearCart() {
+  // Clear cart after successful order placement
+  const clearCart = useCallback(() => {
     setCart([])
-  }
+  }, [setCart])
 
-  const value = useMemo(() => ({
-    cart,
-    count,
-    total,
-    addToCart,
-    changeQty,
-    removeFromCart,
-    clearCart,
-  }), [cart, count, total])
+  // Calculate cart information
+  const value = useMemo(() => {
+    const count = cart.reduce(
+      (total, line) => total + line.qty,
+      0
+    )
+
+    const total = cart.reduce(
+      (total, line) => total + line.item.price * line.qty,
+      0
+    )
+
+    return {
+      cart,
+      count,
+      total,
+      addToCart,
+      changeQty,
+      removeFromCart,
+      clearCart
+    }
+  }, [cart, addToCart, changeQty, removeFromCart, clearCart])
 
   return (
     <CartContext.Provider value={value}>

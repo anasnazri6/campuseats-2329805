@@ -6,12 +6,13 @@ import {
   STATUSES
 } from '../services/orders.js'
 
+const EMPTY_LIST = []
 function VendorOrders({ ownerUid }) {
-  const { data: orders } = useSubscription(
-    subscribeToVendorOrders,
-    [ownerUid],
-    []
-  )
+const { data: orders } = useSubscription(
+  subscribeToVendorOrders,
+  ownerUid,
+  EMPTY_LIST
+)
 
   const active = orders.filter(
     (order) => order.status !== 'Collected'

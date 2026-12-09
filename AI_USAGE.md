@@ -130,3 +130,22 @@ I used the explanations and code suggestions to implement the vendor dashboard, 
 
 ### One thing AI got wrong
 Some suggested code needed adjustments to match my existing project structure and data format. For example, my Daily Special countdown initially produced an error because `specialEndsAt` was not always received as a Firestore Timestamp. I had to adjust the countdown logic to support different date formats.
+
+
+
+## Week 8
+
+### Tools used
+- ChatGPT (GPT-6) for implementation guidance, debugging, testing and explanations.
+- Visual Studio Code for editing React components, hooks and configuration files.
+- Vitest and React Testing Library for automated testing.
+- Firebase Console and Firebase Hosting for deployment and verification.
+
+### What I asked AI
+I used ChatGPT to improve application performance through React memoization, callback memoization and lazy loading. I asked for help setting up Vitest and React Testing Library, writing tests for checkout validation, MenuItemCard and ProtectedRoute, and extracting my Daily Special countdown logic into a pure function. I also used ChatGPT to troubleshoot ESLint errors in my subscription hooks and configure Firebase Hosting.
+
+### What I kept or changed
+I kept the suggestions that worked with my existing CampusEats structure. I implemented automated tests and refactored the Daily Special countdown logic into `src/features.js`. I updated the subscription hooks and their callers to resolve lint issues while preserving Firestore subscriptions. I deployed the application using Firebase Hosting and verified the live website, authentication, vendor dashboard, menu, order placement and direct `/orders` route. All 11 automated tests passed.
+
+### One thing AI got wrong
+During lint troubleshooting, an initial suggestion introduced an `EMPTY_LIST` constant without replacing the original empty array arguments in every component. ESLint detected that the constants were unused. I corrected the affected subscription calls and reran ESLint until it passed without errors or warnings.

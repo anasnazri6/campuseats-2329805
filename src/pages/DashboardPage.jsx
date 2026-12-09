@@ -14,8 +14,8 @@ function DashboardPage() {
   const { user } = useAuth()
 
   const { data: vendor, loading } = useSubscription(
-    subscribeToMyVendor,
-    [user?.uid]
+  subscribeToMyVendor,
+  user?.uid
   )
 
   if (loading) return <Loading />

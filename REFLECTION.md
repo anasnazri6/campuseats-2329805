@@ -119,3 +119,18 @@ For the `users` collection, users can read their own profile, while admins can r
 Hiding vendor buttons in React is not enough because the frontend only controls what users see on the screen. A student could still try to change a menu price by using the browser console or sending a direct request to Firestore. React does not provide database security because users can interact with the backend without using the application's buttons. Firestore Security Rules provide the actual protection by checking every database request. In my project, the menu write rule allows only admins and the owner of the vendor to change menu items. Therefore, when a student tries to update a menu price, Firestore rejects the request with a permission-denied error.
 
 
+
+
+# Week 8
+
+## 4.1 Tests
+
+I created automated tests using Vitest and React Testing Library. The validation tests check that checkout requires a valid name, Mahallah and pickup time, helping catch invalid form submissions. The MenuItemCard tests check that item details and prices display correctly, the Add to Cart button calls the correct function, and sold-out items cannot be added. The ProtectedRoute tests check that guests are redirected to login while authenticated users can access protected pages. I also tested my Daily Special countdown function with different time conditions, including two hours and five minutes remaining, less than one minute remaining, and an already-ended offer. All four test files passed, with 11 tests passing in total.
+
+## 4.2 Deployment
+
+I deployed CampusEats using Firebase Hosting with the existing Firebase project. I configured the hosting public directory as `dist` and added a rewrite rule to direct application routes to `index.html`. I then ran `npm run deploy`, which builds the application and deploys both the website and Firestore security rules. The live website is https://campuseats-2329805.web.app. One important configuration issue was ensuring that direct navigation and page refreshes on React routes would work correctly, so I configured the Firebase SPA rewrite. I verified that the `/orders` route loads after refreshing and that login, the vendor dashboard, menu and student order placement work on the deployed website.
+
+## 4.4 One Thing I Would Change
+
+If I could change one decision from Weeks 5–8, I would introduce automated testing earlier in the development process. Previously, I relied heavily on manually checking features after implementation. Writing tests later required me to revisit existing components and understand their expected behaviour before testing them. Starting with tests earlier would help identify bugs sooner and reduce the risk of breaking existing features when adding new functionality. It would also make future changes to CampusEats easier to maintain and verify.

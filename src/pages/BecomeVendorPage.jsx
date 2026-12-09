@@ -13,9 +13,9 @@ function BecomeVendorPage() {
   const { user } = useAuth()
 
   const { data: myVendor, loading } = useSubscription(
-    subscribeToMyVendor,
-    [user?.uid]
-  )
+  subscribeToMyVendor,
+  user?.uid
+)
 
   const [values, setValues] = useState({
     name: '',

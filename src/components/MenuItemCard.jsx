@@ -1,5 +1,6 @@
 
 import DailySpecial from './DailySpecial.jsx'
+import { memo } from 'react'
 
 function MenuItemCard({ item, onAdd }) {
   return (
@@ -36,4 +37,4 @@ function MenuItemCard({ item, onAdd }) {
   )
 }
 
-export default MenuItemCard
+export default memo(MenuItemCard)

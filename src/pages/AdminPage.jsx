@@ -7,12 +7,13 @@ import {
 } from '../services/vendors.js'
 import { Loading } from '../components/Status.jsx'
 
+const EMPTY_LIST = []
 function AdminPage() {
-  const { data: pending, loading } = useSubscription(
-    subscribeToPendingVendors,
-    [],
-    []
-  )
+const { data: pending, loading } = useSubscription(
+  subscribeToPendingVendors,
+  null,
+  EMPTY_LIST
+)
 
   const [message, setMessage] = useState('')
 
