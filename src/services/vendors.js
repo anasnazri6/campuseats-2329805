@@ -115,6 +115,50 @@ export function subscribeToMenu(vendorId, onData, onError) {
   )
 }
 
+// Find the first approved vendor that has a Daily Special
+export function findVendorWithSpecial(vendors, onResult, onError) {
+  let index = 0
+  let unsubscribeMenu = null
+
+  function checkNextVendor() {
+    if (index >= vendors.length) {
+      onResult(null)
+      return
+    }
+
+    const vendor = vendors[index++]
+
+    unsubscribeMenu = subscribeToMenu(
+      vendor.id,
+      (menu) => {
+        const special = menu.find(
+          (item) =>
+            item.special &&
+            item.available &&
+           (
+      typeof item.specialEndsAt?.toMillis === 'function'
+        ? item.specialEndsAt.toMillis()
+        : new Date(item.specialEndsAt).getTime()
+    ) > Date.now()
+        )
+
+        if (special) {
+          unsubscribeMenu?.()
+          onResult(vendor)
+        } else {
+          unsubscribeMenu?.()
+          checkNextVendor()
+        }
+      },
+      onError
+    )
+  }
+
+  checkNextVendor()
+
+  return () => unsubscribeMenu?.()
+}
+
 // Seed vendor and menu data into Firestore
 export async function seedDemoData(vendors) {
   const batch = writeBatch(db)

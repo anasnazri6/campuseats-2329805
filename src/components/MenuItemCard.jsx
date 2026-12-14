@@ -1,10 +1,12 @@
-
-import DailySpecial from './DailySpecial.jsx'
 import { memo } from 'react'
+import DailySpecial from './DailySpecial.jsx'
 
 function MenuItemCard({ item, onAdd }) {
   return (
-    <article className="card menu-card">
+    <article
+      id={item.special ? 'daily-special' : undefined}
+      className="card menu-card"
+    >
       {item.photoUrl ? (
         <img
           className="photo"
@@ -21,7 +23,6 @@ function MenuItemCard({ item, onAdd }) {
       <h3>{item.name}</h3>
       <p className="muted">{item.description}</p>
 
-      {/* B6: Display Daily Special countdown */}
       {item.special && <DailySpecial item={item} />}
 
       <p className="price">RM {item.price.toFixed(2)}</p>

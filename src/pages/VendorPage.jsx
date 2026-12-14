@@ -1,10 +1,28 @@
-import { Link, useParams } from 'react-router'
+import { Link, useParams, useSearchParams } from 'react-router'
+import { useEffect } from 'react'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 function VendorPage() {
  const { id } = useParams()
  const { vendor, menu, loading, error } = useVendor(id)
+ const [searchParams] = useSearchParams()
+
+useEffect(() => {
+  if (loading || !searchParams.get('focus')) return
+
+  if (searchParams.get('focus') === 'special') {
+    const timer = setTimeout(() => {
+      document.getElementById('daily-special')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      })
+    }, 300)
+
+    return () => clearTimeout(timer)
+  }
+}, [loading, menu, searchParams])
+
  if (loading) return <Loading />
  if (error) return <ErrorMessage message={error} onRetry={() =>
 window.location.reload()} />
