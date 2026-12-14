@@ -149,3 +149,20 @@ I kept the suggestions that worked with my existing CampusEats structure. I impl
 
 ### One thing AI got wrong
 During lint troubleshooting, an initial suggestion introduced an `EMPTY_LIST` constant without replacing the original empty array arguments in every component. ESLint detected that the constants were unused. I corrected the affected subscription calls and reran ESLint until it passed without errors or warnings.
+
+## Week 9 – PWA, Web App Manifest and Service Workers
+
+**Tools used:**
+- ChatGPT (GPT-6)
+- Visual Studio Code
+- Chrome Developer Tools
+- Firebase Hosting
+
+**What I asked AI:**
+I asked ChatGPT to guide me through adding PWA features to CampusEats, including the web app manifest, application icons, responsive mobile header, hand-written service worker, offline caching, service worker registration and an Install App button. I also asked for help implementing my personal feature: a "Today's Special" shortcut that opens the Daily Special with its countdown.
+
+**What I kept or changed:**
+I used the suggested implementation and adapted it to my existing React and Firebase project. I added the manifest and PWA icons, configured the service worker to cache the application shell and assets, and registered it only in production. I also added the install prompt hook and the Daily Special shortcut. I ran ESLint, all 11 tests and the production build successfully, then deployed the application to Firebase Hosting.
+
+**One thing AI got wrong or could not verify:**
+AI initially guided me to test the Daily Special shortcut, but no active Daily Special was available in my Firestore data at that time. I tested that the normal application loaded correctly instead and will verify the shortcut when an active special is available.
