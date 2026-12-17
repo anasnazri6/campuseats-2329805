@@ -1,4 +1,3 @@
-
 import { useCart } from '../hooks/useCart'
 import { useAuth } from '../hooks/useAuth.js'
 import { NavLink, useNavigate } from 'react-router'
@@ -6,7 +5,7 @@ import { useInstallPrompt } from '../hooks/useInstallPrompt.js'
 
 function Header() {
   const { count } = useCart()
-  const { user, logout } = useAuth()
+  const { user, role, logout } = useAuth()
   const navigate = useNavigate()
   const { canInstall, install } = useInstallPrompt()
 
@@ -25,14 +24,15 @@ function Header() {
 
       <nav className="nav">
         {canInstall && (
-  <button
-    type="button"
-    className="link install-btn"
-    onClick={install}
-  >
-    Install app
-  </button>
-)}
+          <button
+            type="button"
+            className="link install-btn"
+            onClick={install}
+          >
+            Install app
+          </button>
+        )}
+
         <NavLink to="/" end className="link">
           Vendors
         </NavLink>
@@ -44,6 +44,12 @@ function Header() {
         <NavLink to="/orders" className="link">
           Orders
         </NavLink>
+
+        {user && role === 'vendor' && (
+          <NavLink to="/dashboard" className="link">
+            Dashboard
+          </NavLink>
+        )}
 
         {user ? (
           <>
