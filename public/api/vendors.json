@@ -15,7 +15,8 @@
       "popular": true,
       "available": true,
       "dailySpecial": true,
-      "specialEndsAt": "2027-11-01T23:59:59+08:00"
+      "specialEndsAt": "2027-11-01T23:59:59+08:00",
+      "photoUrl": "/icons/pwa-192x192.png"
     },
     {
       "id": "2329805-m2",

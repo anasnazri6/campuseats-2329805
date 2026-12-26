@@ -166,3 +166,19 @@ I used the suggested implementation and adapted it to my existing React and Fire
 
 **One thing AI got wrong or could not verify:**
 AI initially guided me to test the Daily Special shortcut, but no active Daily Special was available in my Firestore data at that time. I tested that the normal application loaded correctly instead and will verify the shortcut when an active special is available.
+
+## Week 10 — Workbox and Caching Strategies
+
+### Tools used
+- ChatGPT for guidance, explanations and troubleshooting.
+- Visual Studio Code for editing project files.
+- Chrome Developer Tools for testing the service worker and caching.
+
+### What I asked AI
+I asked ChatGPT to guide me through replacing my manually written service worker with `vite-plugin-pwa`. I also asked for explanations on Workbox caching strategies, navigation fallback, runtime image caching and how to implement an update prompt.
+
+### What I kept or changed
+I followed the step-by-step guidance to update `vite.config.js`, configure Workbox and implement `ReloadPrompt.jsx`. I also updated the application layout and CSS to display offline-ready and update notifications. I tested the implementation using Chrome Developer Tools to check Cache Storage and verify that images could still load when the browser was offline.
+
+### One thing AI got wrong or could not verify
+Initially, I used a PWA icon to test runtime caching, but it was already included in the precache. ChatGPT guided me to use an external image instead. I then confirmed that the image was stored in the `menu-images` cache and successfully loaded offline.

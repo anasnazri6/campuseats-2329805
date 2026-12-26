@@ -309,3 +309,36 @@ start; }
   font-weight: 700;
   text-decoration: underline;
 }
+
+
+.reload-prompt {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: min(90%, 420px);
+  padding: 16px;
+  background: #ffffff;
+  color: #222222;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.reload-prompt p {
+  margin: 0 0 10px;
+}
+
+.reload-prompt button {
+  margin-right: 8px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.reload-prompt button:first-of-type {
+  background: #00685e;
+  color: white;
+}

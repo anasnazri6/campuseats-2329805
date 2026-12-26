@@ -29,3 +29,15 @@ Vendor 2 – Nasi Bangla: Classmate's shop contributed by matric number 2418507,
 Vendor 3 – Thousand Sunny: Classmate's shop contributed by matric number 2419671, containing 8 menu items.
 
 Firebase project ID: campuseats-2416464
+
+
+## Offline Behaviour
+
+| Feature | Online | Offline |
+|---|---|---|
+| App shell | Loads normally | Loads from precache |
+| Navigation | Network-first | Falls back to index.html |
+| Menu images | Loads from network | Uses cached images |
+| Firebase data | Fetches latest data | May be unavailable if not previously cached |
+| Google/Firebase services | Available | Require internet connection |
+

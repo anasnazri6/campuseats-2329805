@@ -105,11 +105,16 @@ export function subscribeToMenu(vendorId, onData, onError) {
     collection(db, 'vendors', vendorId, 'menu'),
     (snapshot) =>
       onData(
-        snapshot.docs.map((d) => ({
-          id: d.id,
-          vendorId,
-          ...d.data(),
-        }))
+        snapshot.docs.map((d) => {
+          const item = d.data()
+          return {
+            id: d.id,
+            vendorId,
+            ...item,
+            // Seed data uses dailySpecial; the app uses special.
+            special: item.special ?? item.dailySpecial ?? false,
+          }
+        })
       ),
     onError
   )
