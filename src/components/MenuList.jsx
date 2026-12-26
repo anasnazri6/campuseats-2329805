@@ -1,8 +1,8 @@
 import MenuItemCard from './MenuItemCard.jsx'
 import { useCart } from '../hooks/useCart'
 
-function MenuList({ items }) {
-  const { addToCart } = useCart()
+function MenuList({ items, fromCache }) {
+    const { addToCart } = useCart()
 
   if (items.length === 0) {
     return <p className="muted">No items on this menu yet.</p>
@@ -15,6 +15,7 @@ function MenuList({ items }) {
           key={item.id}
           item={item}
           onAdd={addToCart}
+          fromCache={fromCache}
         />
       ))}
     </div>

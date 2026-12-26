@@ -182,3 +182,13 @@ I followed the step-by-step guidance to update `vite.config.js`, configure Workb
 
 ### One thing AI got wrong or could not verify
 Initially, I used a PWA icon to test runtime caching, but it was already included in the precache. ChatGPT guided me to use an external image instead. I then confirmed that the image was stored in the `menu-images` cache and successfully loaded offline.
+
+### Week 11 – Offline-First Architecture
+
+I used ChatGPT as a learning guide while implementing the offline-first features in CampusEats.
+
+The assistance covered Firestore persistent local caching, online/offline status detection, offline order submission, synchronization metadata, and the Daily Special countdown.
+
+I also used ChatGPT to troubleshoot implementation errors and guide the creation of OfflineBanner tests.
+
+All code changes were implemented, tested, and reviewed in my local development environment. I verified offline behavior using Chrome DevTools and ran ESLint and Vitest to check the application.

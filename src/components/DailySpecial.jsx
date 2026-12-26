@@ -1,8 +1,7 @@
-
 import { useEffect, useState } from 'react'
 import { formatDailySpecialCountdown } from '../features.js'
 
-function DailySpecial({ item }) {
+function DailySpecial({ item, fromCache }) {
   const [countdown, setCountdown] = useState('')
 
   useEffect(() => {
@@ -26,9 +25,17 @@ function DailySpecial({ item }) {
   }
 
   return (
-    <p className="tag">
-      Daily Special · {countdown} left
-    </p>
+    <>
+      <p className="tag">
+        Daily Special · {countdown} left
+      </p>
+
+      {fromCache && (
+        <p className="muted">
+          This Daily Special information may have changed while you were offline.
+        </p>
+      )}
+    </>
   )
 }
 

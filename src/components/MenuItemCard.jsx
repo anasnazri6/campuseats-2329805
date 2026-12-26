@@ -1,8 +1,8 @@
 import { memo } from 'react'
 import DailySpecial from './DailySpecial.jsx'
 
-function MenuItemCard({ item, onAdd }) {
-  return (
+function MenuItemCard({ item, onAdd, fromCache }) {
+    return (
     <article
       id={item.special ? 'daily-special' : undefined}
       className="card menu-card"
@@ -23,8 +23,9 @@ function MenuItemCard({ item, onAdd }) {
       <h3>{item.name}</h3>
       <p className="muted">{item.description}</p>
 
-      {item.special && <DailySpecial item={item} />}
-
+{item.special && (
+  <DailySpecial item={item} fromCache={fromCache} />
+)}
       <p className="price">RM {item.price.toFixed(2)}</p>
 
       <button

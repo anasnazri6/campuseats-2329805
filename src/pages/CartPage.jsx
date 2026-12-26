@@ -20,19 +20,22 @@ function CartPage() {
   const { user } = useAuth()
   const [error, setError] = useState('')
 
-  async function handlePlaceOrder(details) {
-    setError('')
+ function handlePlaceOrder(details) {
+  setError('')
 
-    try {
-    // TODO 4: await placeOrders(user, cart, details), then clearCart(), then navigate('/orders')
-    await placeOrders(user, cart, details)
+  try {
+    const commitPromise = placeOrders(user, cart, details)
+
     clearCart()
     navigate('/orders')
+
+    commitPromise.catch((err) => {
+      setError(`Could not place the order: ${err.message}`)
+    })
   } catch (err) {
     setError(`Could not place the order: ${err.message}`)
-  
-    }
   }
+}
 
   return (
     <section>

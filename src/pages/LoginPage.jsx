@@ -3,11 +3,13 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
 import { authErrorMessage } from '../authErrors.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 function LoginPage() {
   const { login, loginWithGoogle } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
+  
 
   const goTo = location.state?.from ?? '/'
 
@@ -15,6 +17,8 @@ function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+
+  const isOnline = useOnlineStatus()
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -74,19 +78,25 @@ function LoginPage() {
           </p>
         )}
 
-        <button type="submit" className="btn" disabled={busy}>
-          {busy ? 'Logging in…' : 'Log in'}
+        <button type="submit" className="btn" disabled={busy || !isOnline}>
+          {busy ? 'Logging in...' : 'Log in'}
         </button>
 
         <button
           type="button"
           className="btn btn-outline"
           onClick={handleGoogle}
-          disabled={busy}
+          disabled={busy || !isOnline}
         >
-          {busy ? 'Please wait…' : 'Continue with Google'}
+          {busy ? 'Please wait...' : 'Continue with Google'}
         </button>
+            {!isOnline && (
+            <p className="muted" role="status">
+              Login is unavailable while offline.
+            </p>
+          )}
 
+          
         <p className="muted">
           No account?{' '}
           <Link to="/register" state={location.state}>

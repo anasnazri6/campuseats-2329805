@@ -22,7 +22,7 @@ export const STATUSES = [
 ]
 
 // One order per vendor in the cart, all in a single batch.
-export async function placeOrders(user, cart, details) {
+export function placeOrders(user, cart, details) {
   const byVendor = new Map()
 
   for (const line of cart) {
@@ -63,8 +63,9 @@ export async function placeOrders(user, cart, details) {
     })
   }
 
-  await batch.commit()
+return batch.commit()
 }
+
 
 export function subscribeToMyOrders(uid, onData, onError) {
   const q = query(
@@ -74,10 +75,12 @@ export function subscribeToMyOrders(uid, onData, onError) {
 
   return onSnapshot(
     q,
+    { includeMetadataChanges: true },
     (snapshot) => {
       const orders = snapshot.docs.map((d) => ({
         id: d.id,
         ...d.data(),
+        hasPendingWrites: d.metadata.hasPendingWrites,
       }))
 
       orders.sort(
@@ -86,11 +89,15 @@ export function subscribeToMyOrders(uid, onData, onError) {
           (a.createdAt?.toMillis?.() ?? Date.now()),
       )
 
-      onData(orders)
+      onData(orders, {
+        fromCache: snapshot.metadata.fromCache,
+        hasPendingWrites: snapshot.metadata.hasPendingWrites,
+      })
     },
     onError,
   )
 }
+
 
 // B3: subscribe to orders belonging to a vendor
 export function subscribeToVendorOrders(ownerUid, onData, onError) {

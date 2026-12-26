@@ -5,13 +5,17 @@ import { Loading, ErrorMessage } from '../components/Status.jsx'
 import OrderActions from '../components/OrderActions.jsx'
 
 function OrdersPage() {
-  const { orders, loading, error } = useMyOrders()
-
+const { orders, loading, error, fromCache } = useMyOrders()
   // TODO: replaces useCart().orders with Firestore orders
 
   return (
     <section>
       <h2 className="section-title">My Orders</h2>
+      {fromCache && (
+  <p className="cache-notice">
+    Showing saved orders. They may be out of date until you're online.
+  </p>
+)}
 
       {loading && <Loading />}
 
@@ -55,6 +59,11 @@ function OrdersPage() {
 
               {/* Live order status */}
               <OrderStatus status={order.status} />
+              {order.hasPendingWrites && (
+  <p className="pending-sync">
+    Waiting to send...
+  </p>
+)}
               {order.status === 'Received' && (
             <OrderActions order={order} />
           )}

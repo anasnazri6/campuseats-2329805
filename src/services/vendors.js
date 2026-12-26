@@ -27,7 +27,16 @@ export function subscribeToVendors(onData, onError) {
     where('approved', '==', true)
   )
 
-  return onSnapshot(q, (s) => onData(list(s)), onError)
+  return onSnapshot(
+    q,
+    { includeMetadataChanges: true },
+    (s) => {
+      onData(list(s), {
+        fromCache: s.metadata.fromCache,
+      })
+    },
+    onError
+  )
 }
 
 
@@ -103,19 +112,23 @@ export async function approveVendor(vendor) {
 export function subscribeToMenu(vendorId, onData, onError) {
   return onSnapshot(
     collection(db, 'vendors', vendorId, 'menu'),
-    (snapshot) =>
-      onData(
-        snapshot.docs.map((d) => {
-          const item = d.data()
-          return {
-            id: d.id,
-            vendorId,
-            ...item,
-            // Seed data uses dailySpecial; the app uses special.
-            special: item.special ?? item.dailySpecial ?? false,
-          }
-        })
-      ),
+    { includeMetadataChanges: true },
+    (snapshot) => {
+      const items = snapshot.docs.map((d) => {
+        const item = d.data()
+
+        return {
+          id: d.id,
+          vendorId,
+          ...item,
+          special: item.special ?? item.dailySpecial ?? false,
+        }
+      })
+
+      onData(items, {
+        fromCache: snapshot.metadata.fromCache,
+      })
+    },
     onError
   )
 }

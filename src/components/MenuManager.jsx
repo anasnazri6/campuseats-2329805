@@ -8,6 +8,7 @@ import {
   deleteMenuItem,
   setMenuSpecial
 } from '../services/vendors.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 const EMPTY_LIST = []
 const EMPTY = {
@@ -34,6 +35,7 @@ function MenuManager({ vendorId }) {
       [e.target.name]: e.target.value
     }))
   }
+const isOnline = useOnlineStatus()
 
   async function handleAdd(e) {
     e.preventDefault()
@@ -160,9 +162,14 @@ function MenuManager({ vendorId }) {
           </p>
         )}
 
-        <button type="submit" className="btn">
-          Add item
-        </button>
+        <button type="submit" className="btn" disabled={!isOnline}>
+  Add item
+</button>
+        {!isOnline && (
+          <p className="muted" role="status">
+    Menu management is unavailable while offline.
+          </p>
+        )}
       </form>
     </div>
   )
